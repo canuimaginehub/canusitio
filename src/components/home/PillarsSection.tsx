@@ -1,28 +1,31 @@
 import { motion } from 'framer-motion';
 import { Briefcase, Palette, MessageCircle } from 'lucide-react';
-
-const pillars = [
-  {
-    icon: Briefcase,
-    title: 'Business',
-    description: 'Estrategia y roadmaps de IT que escalan con tu negocio. Transformamos tu visión en soluciones tecnológicas concretas.',
-    features: ['IT Strategy', 'Digital Transformation', 'Process Optimization'],
-  },
-  {
-    icon: Palette,
-    title: 'Design',
-    description: 'Branding centrado en el humano y presencia web que conecta. Diseño que habla por tu marca.',
-    features: ['Brand Identity', 'Web Design', 'UI/UX'],
-  },
-  {
-    icon: MessageCircle,
-    title: 'Communication',
-    description: 'Conectando idiomas y plataformas. Soporte especializado en inglés y español para las Américas.',
-    features: ['Translation', 'Content Strategy', 'LATAM Support'],
-  },
-];
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export const PillarsSection = () => {
+  const { t } = useLanguage();
+
+  const pillars = [
+    {
+      icon: Briefcase,
+      title: t.pillars.business.title,
+      description: t.pillars.business.description,
+      features: t.pillars.business.features,
+    },
+    {
+      icon: Palette,
+      title: t.pillars.design.title,
+      description: t.pillars.design.description,
+      features: t.pillars.design.features,
+    },
+    {
+      icon: MessageCircle,
+      title: t.pillars.communication.title,
+      description: t.pillars.communication.description,
+      features: t.pillars.communication.features,
+    },
+  ];
+
   return (
     <section className="py-24 bg-background">
       <div className="container mx-auto px-4">
@@ -34,13 +37,13 @@ export const PillarsSection = () => {
           className="text-center mb-16"
         >
           <span className="text-accent font-medium text-sm uppercase tracking-wider">
-            Nuestros Pilares
+            {t.pillars.label}
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
-            Tres Pilares, Una Visión
+            {t.pillars.title}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Los dueños de pequeños negocios deberían enfocarse en sus productos, no en el tiempo de actividad del servidor.
+            {t.pillars.subtitle}
           </p>
         </motion.div>
 

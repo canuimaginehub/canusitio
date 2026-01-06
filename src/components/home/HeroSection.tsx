@@ -2,9 +2,19 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/i18n/LanguageContext';
 import heroBg from '@/assets/hero-bg.jpg';
 
 export const HeroSection = () => {
+  const { t } = useLanguage();
+
+  const stats = [
+    { number: '25+', label: t.hero.stats.years },
+    { number: '100+', label: t.hero.stats.clients },
+    { number: '4', label: t.hero.stats.pillars },
+    { number: '24/7', label: t.hero.stats.support },
+  ];
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -37,7 +47,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block px-4 py-2 mb-6 text-sm font-medium rounded-full glass text-accent border border-accent/30">
-              Business • Design • Communication
+              {t.hero.badge}
             </span>
           </motion.div>
 
@@ -47,8 +57,8 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground leading-tight mb-6"
           >
-            Can U Imagine Your Business{' '}
-            <span className="text-gradient">Without the Technical Clutter?</span>
+            {t.hero.title}{' '}
+            <span className="text-gradient">{t.hero.titleHighlight}</span>
           </motion.h1>
 
           <motion.p
@@ -57,8 +67,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg md:text-xl text-primary-foreground/70 mb-8 max-w-2xl mx-auto"
           >
-            Conectamos tus objetivos de negocio con la tecnología necesaria para alcanzarlos. 
-            Un colectivo de servicios para llevarte donde solo puedes imaginar.
+            {t.hero.description}
           </motion.p>
 
           <motion.div
@@ -69,14 +78,14 @@ export const HeroSection = () => {
           >
             <Button variant="hero" size="xl" asChild>
               <Link to="/contact">
-                Agenda una Consulta
+                {t.hero.cta}
                 <ArrowRight size={20} />
               </Link>
             </Button>
             <Button variant="glass" size="xl" asChild>
               <Link to="/services">
                 <Play size={20} />
-                Ver Servicios
+                {t.hero.ctaSecondary}
               </Link>
             </Button>
           </motion.div>
@@ -88,12 +97,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8"
           >
-            {[
-              { number: '25+', label: 'Años de Experiencia' },
-              { number: '100+', label: 'Clientes Satisfechos' },
-              { number: '4', label: 'Pilares de Servicio' },
-              { number: '24/7', label: 'Soporte Disponible' },
-            ].map((stat, index) => (
+            {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="font-display text-3xl md:text-4xl font-bold text-gradient mb-2">
                   {stat.number}
