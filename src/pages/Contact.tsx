@@ -5,8 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Mail, MapPin, Globe, Clock, Send, MessageCircle } from 'lucide-react';
+import { Mail, MapPin, Globe, Clock, Send, MessageSquare } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+
+const WHATSAPP_NUMBER = '+5491132994717';
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\+/g, '')}`;
 
 const Contact = () => {
   const { toast } = useToast();
@@ -17,7 +20,8 @@ const Contact = () => {
   const contactInfo = [
     { icon: MapPin, title: t.contactPage.info.location, value: t.contactPage.info.locationValue },
     { icon: Globe, title: t.contactPage.info.specialty, value: t.contactPage.info.specialtyValue },
-    { icon: Mail, title: t.contactPage.info.email, value: 'info@canuimagine.com' },
+    { icon: Mail, title: t.contactPage.info.email, value: 'admin@canuimagine.co' },
+    { icon: MessageSquare, title: t.contactPage.info.whatsapp, value: WHATSAPP_NUMBER, isLink: true, href: WHATSAPP_URL },
     { icon: Clock, title: t.contactPage.info.availability, value: t.contactPage.info.availabilityValue },
   ];
 
@@ -86,18 +90,31 @@ const Contact = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">{info.title}</h3>
-                      <p className="text-muted-foreground">{info.value}</p>
+                      {'isLink' in info && info.isLink ? (
+                        <a href={info.href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                          {info.value}
+                        </a>
+                      ) : (
+                        <p className="text-muted-foreground">{info.value}</p>
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="p-6 rounded-xl bg-primary text-primary-foreground">
+              <div className="p-6 rounded-xl bg-green-600 text-white">
                 <div className="flex items-center gap-3 mb-4">
-                  <MessageCircle className="w-6 h-6 text-accent" />
-                  <h3 className="font-display text-lg font-semibold">{t.contactPage.call.title}</h3>
+                  <MessageSquare className="w-6 h-6" />
+                  <h3 className="font-display text-lg font-semibold">{t.contactPage.whatsapp.title}</h3>
                 </div>
-                <p className="text-primary-foreground/70 text-sm mb-4">{t.contactPage.call.description}</p>
-                <Button variant="hero" size="default" className="w-full">{t.contactPage.call.button}</Button>
+                <p className="text-white/80 text-sm mb-4">{t.contactPage.whatsapp.description}</p>
+                <Button 
+                  variant="secondary" 
+                  size="default" 
+                  className="w-full bg-white text-green-600 hover:bg-white/90"
+                  onClick={() => window.open(WHATSAPP_URL, '_blank')}
+                >
+                  {t.contactPage.whatsapp.button}
+                </Button>
               </div>
             </motion.div>
           </div>

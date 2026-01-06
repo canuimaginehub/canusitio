@@ -366,13 +366,14 @@ export const en = {
       specialty: 'Specialty',
       specialtyValue: 'US & LATAM Support',
       email: 'Email',
+      whatsapp: 'WhatsApp',
       availability: 'Availability',
       availabilityValue: 'Mon - Fri, 9am - 6pm EST',
     },
-    call: {
-      title: 'Prefer a call?',
-      description: 'Schedule a 30-minute no-obligation video call to discuss your needs.',
-      button: 'Schedule Call',
+    whatsapp: {
+      title: 'Chat with us on WhatsApp',
+      description: 'Get a quick response! Message us directly on WhatsApp for immediate assistance.',
+      button: 'Start WhatsApp Chat',
     },
   },
 
