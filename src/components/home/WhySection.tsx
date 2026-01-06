@@ -2,31 +2,34 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers, Users, Award, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
-const reasons = [
-  {
-    icon: Layers,
-    title: 'Ventaja "Combo"',
-    description: 'Integración = Ahorro. Mientras más servicios sumas, más ahorras con nuestros descuentos por volumen.',
-  },
-  {
-    icon: Users,
-    title: 'Personalización Humana',
-    description: 'Tu negocio no será desarrollado por un prompt genérico de IA. Enfatizamos la creatividad humana.',
-  },
-  {
-    icon: Award,
-    title: '25+ Años de Expertise',
-    description: 'Liderado por Norberto Di Marco, con décadas de liderazgo en IT y gestión de cuentas.',
-  },
-  {
-    icon: Globe,
-    title: 'Especialidad LATAM',
-    description: 'Soporte completo en español, perfecto para negocios operando a través de las Américas.',
-  },
-];
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export const WhySection = () => {
+  const { t } = useLanguage();
+
+  const reasons = [
+    {
+      icon: Layers,
+      title: t.why.combo.title,
+      description: t.why.combo.description,
+    },
+    {
+      icon: Users,
+      title: t.why.human.title,
+      description: t.why.human.description,
+    },
+    {
+      icon: Award,
+      title: t.why.experience.title,
+      description: t.why.experience.description,
+    },
+    {
+      icon: Globe,
+      title: t.why.latam.title,
+      description: t.why.latam.description,
+    },
+  ];
+
   return (
     <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
       {/* Background Pattern */}
@@ -46,18 +49,17 @@ export const WhySection = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="text-accent font-medium text-sm uppercase tracking-wider">
-              ¿Por qué elegirnos?
+              {t.why.label}
             </span>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-6">
-              La Diferencia que <span className="text-gradient">Imaginamos</span>
+              {t.why.title} <span className="text-gradient">{t.why.titleHighlight}</span>
             </h2>
             <p className="text-primary-foreground/70 text-lg mb-8 leading-relaxed">
-              No solo proveemos servicios; desarrollamos productos que te ahorran tiempo. 
-              Simplificamos tu modelo de negocio en una oferta integrada: Hosting, Diseño, Seguridad y Marketing.
+              {t.why.description}
             </p>
             <Button variant="hero" size="lg" asChild>
               <Link to="/why-choose-us">
-                Conoce más
+                {t.why.cta}
                 <ArrowRight size={18} />
               </Link>
             </Button>

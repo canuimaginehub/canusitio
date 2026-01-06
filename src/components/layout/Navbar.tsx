@@ -3,19 +3,22 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
-const navLinks = [
-  { name: 'Home', href: '/' },
-  { name: 'Servicios', href: '/services' },
-  { name: '¿Por qué elegirnos?', href: '/why-choose-us' },
-  { name: 'Cómo trabajamos', href: '/how-we-work' },
-  { name: 'Nosotros', href: '/about' },
-];
+import { LanguageSelector } from '@/components/LanguageSelector';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { name: t.nav.home, href: '/' },
+    { name: t.nav.services, href: '/services' },
+    { name: t.nav.whyChooseUs, href: '/why-choose-us' },
+    { name: t.nav.howWeWork, href: '/how-we-work' },
+    { name: t.nav.about, href: '/about' },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,19 +60,23 @@ export const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-2">
+          <LanguageSelector />
           <Button variant="hero" asChild>
-            <Link to="/contact">Contacto</Link>
+            <Link to="/contact">{t.nav.contact}</Link>
           </Button>
         </div>
 
         {/* Mobile Menu Button */}
-        <button
-          className="lg:hidden p-2 text-primary-foreground"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="lg:hidden flex items-center gap-2">
+          <LanguageSelector />
+          <button
+            className="p-2 text-primary-foreground"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -98,7 +105,7 @@ export const Navbar = () => {
               ))}
               <Button variant="hero" className="mt-4" asChild>
                 <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                  Contacto
+                  {t.nav.contact}
                 </Link>
               </Button>
             </nav>
