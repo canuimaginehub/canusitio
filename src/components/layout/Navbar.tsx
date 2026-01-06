@@ -38,7 +38,11 @@ export const Navbar = () => {
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <span className="font-display text-2xl font-bold text-primary-foreground">
+          <span
+            className={`font-display text-2xl font-bold ${
+              isScrolled ? 'text-foreground' : 'text-primary-foreground'
+            }`}
+          >
             Can U <span className="text-gradient">Imagine</span>
           </span>
         </Link>
@@ -52,7 +56,9 @@ export const Navbar = () => {
               className={`text-sm font-medium transition-colors hover:text-accent ${
                 location.pathname === link.href
                   ? 'text-accent'
-                  : 'text-primary-foreground/80'
+                  : isScrolled
+                    ? 'text-foreground/80'
+                    : 'text-primary-foreground/80'
               }`}
             >
               {link.name}
@@ -71,7 +77,9 @@ export const Navbar = () => {
         <div className="lg:hidden flex items-center gap-2">
           <LanguageSelector />
           <button
-            className="p-2 text-primary-foreground"
+            className={`p-2 ${
+              isScrolled ? 'text-foreground' : 'text-primary-foreground'
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -97,7 +105,9 @@ export const Navbar = () => {
                   className={`text-lg font-medium transition-colors hover:text-accent ${
                     location.pathname === link.href
                       ? 'text-accent'
-                      : 'text-primary-foreground/80'
+                      : isScrolled
+                        ? 'text-foreground/80'
+                        : 'text-primary-foreground/80'
                   }`}
                 >
                   {link.name}
