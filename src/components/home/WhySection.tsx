@@ -73,7 +73,7 @@ export const WhySection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="p-6 rounded-xl glass hover:bg-card/20 transition-colors duration-300"
+                className="p-6 rounded-xl bg-primary-foreground/10 border border-primary-foreground/20 hover:bg-primary-foreground/15 transition-colors duration-300"
               >
                 <div className="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center mb-4">
                   <reason.icon className="w-6 h-6 text-accent" />
