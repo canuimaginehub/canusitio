@@ -28,10 +28,41 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    toast({ title: t.contactPage.form.success, description: t.contactPage.form.successDescription });
-    setFormData({ name: '', email: '', company: '', message: '' });
-    setIsSubmitting(false);
+
+    try {
+      const response = await fetch('/api/send-email.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        toast({
+          title: t.contactPage.form.success,
+          description: t.contactPage.form.successDescription
+        });
+        setFormData({ name: '', email: '', company: '', message: '' });
+      } else {
+        toast({
+          title: 'Error',
+          description: result.error || 'Failed to send message. Please try again.',
+          variant: 'destructive'
+        });
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      toast({
+        title: 'Error',
+        description: 'Network error. Please check your connection and try again.',
+        variant: 'destructive'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -107,9 +138,9 @@ const Contact = () => {
                   <h3 className="font-display text-lg font-semibold">{t.contactPage.whatsapp.title}</h3>
                 </div>
                 <p className="text-white/80 text-sm mb-4">{t.contactPage.whatsapp.description}</p>
-                <Button 
-                  variant="secondary" 
-                  size="default" 
+                <Button
+                  variant="secondary"
+                  size="default"
                   className="w-full bg-white text-green-600 hover:bg-white/90"
                   onClick={() => window.open(WHATSAPP_URL, '_blank')}
                 >

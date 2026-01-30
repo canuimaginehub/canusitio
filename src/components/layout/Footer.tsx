@@ -55,7 +55,7 @@ export const Footer = () => {
               </div>
               <div className="flex items-center gap-2 text-sm text-primary-foreground/70">
                 <Mail size={16} className="text-accent" />
-                <span>info@canuimagine.com</span>
+                <span>admin@canuimagine.co</span>
               </div>
             </div>
           </div>
@@ -63,7 +63,7 @@ export const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-primary-foreground/50 text-sm">
-            © {new Date().getFullYear()} Can U Imagine. {t.footer.copyright}
+            © 2022 Can U Imagine. {t.footer.copyright}
           </p>
           <p className="text-primary-foreground/50 text-sm">
             {t.footer.builtWith}

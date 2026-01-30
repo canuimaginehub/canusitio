@@ -32,16 +32,14 @@ export const Navbar = () => {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur-md shadow-lg py-3' : 'py-5 bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-md shadow-lg py-3' : 'py-5 bg-transparent'
+        }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
           <span
-            className={`font-display text-2xl font-bold ${
-              isScrolled ? 'text-foreground' : 'text-primary-foreground'
-            }`}
+            className={`font-display text-2xl font-bold ${isScrolled ? 'text-foreground' : 'text-primary-foreground'
+              }`}
           >
             Can U <span className="text-gradient">Imagine</span>
           </span>
@@ -53,13 +51,12 @@ export const Navbar = () => {
             <Link
               key={link.href}
               to={link.href}
-              className={`text-sm font-medium transition-colors hover:text-accent ${
-                location.pathname === link.href
+              className={`text-sm font-medium transition-colors hover:text-accent ${location.pathname === link.href
                   ? 'text-accent'
                   : isScrolled
                     ? 'text-foreground/80'
                     : 'text-primary-foreground/80'
-              }`}
+                }`}
             >
               {link.name}
             </Link>
@@ -77,9 +74,8 @@ export const Navbar = () => {
         <div className="lg:hidden flex items-center gap-2">
           <LanguageSelector />
           <button
-            className={`p-2 ${
-              isScrolled ? 'text-foreground' : 'text-primary-foreground'
-            }`}
+            className={`p-2 ${isScrolled ? 'text-foreground' : 'text-primary-foreground'
+              }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -94,7 +90,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden glass border-t border-border/50"
+            className="lg:hidden bg-background/98 backdrop-blur-md border-t border-border/50"
           >
             <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -102,13 +98,10 @@ export const Navbar = () => {
                   key={link.href}
                   to={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-lg font-medium transition-colors hover:text-accent ${
-                    location.pathname === link.href
+                  className={`text-lg font-medium transition-colors hover:text-accent ${location.pathname === link.href
                       ? 'text-accent'
-                      : isScrolled
-                        ? 'text-foreground/80'
-                        : 'text-primary-foreground/80'
-                  }`}
+                      : 'text-foreground'
+                    }`}
                 >
                   {link.name}
                 </Link>
